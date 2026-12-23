@@ -1,20 +1,7 @@
-# Use Python 3.10 as base image
-FROM python:3.10-slim
-
-# Set working directory
+FROM python:3.12-slim
 WORKDIR /app
-
-# Copy requirements file
 COPY requirements.txt .
-
-# Install dependencies
 RUN pip install --no-cache-dir -r requirements.txt
-
-# Copy application code
-COPY . .
-
-# Expose port if needed (uncomment if your app needs a port)
-# EXPOSE 8000
-
-# Command to run the application
-CMD ["python", "main.py"]
+COPY app ./app
+EXPOSE 8000
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
